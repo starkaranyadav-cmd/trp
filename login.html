@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="navbar.css">
+    <script src="login.js"></script>
+</head>
+
+<body>
+    <div id="navbar"></div>
+    <script src="navbar.js"></script>
+    <center>
+        <div class="login_text">
+            <h1>Login</h1>
+        </div>
+
+        <div class="login_container">
+
+
+            <form method="post" onsubmit="login(event)">
+                <p>Username:</p>
+                <input type="text" id="username" name="username" required>
+                <span id="userError" style="color:red;"></span>
+                <br>
+                <p>Password:</p>
+                <input type="password" id="password" name="password" required>
+                <span id="passwordError" style="color:red;"></span>
+                <br>
+                <br>
+                <span id="loginError" style="color:red;"></span>
+                <br>
+                <button id="loginButton" type="submit">Login</button>
+
+            </form>
+            <p>Don't have an account? <a href="register.html">Register here</a></p>
+        </div>
+    </center>
+</body>
+
+</html>

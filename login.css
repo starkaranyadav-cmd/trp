@@ -1,0 +1,40 @@
+ * {
+     margin: 0;
+     font-size: 20px;
+ }
+
+ .login_container {
+     width: 320px;
+     text-align: left;
+     padding: 5px;
+     background-color: rgb(232, 196, 196);
+     border-radius: 0 0 10px 10px;
+
+ }
+
+ .login_text {
+     width: 320px;
+     text-align: center;
+     padding: 5px;
+     background-color: rgb(194, 97, 97);
+     border-radius: 10px 10px 0 0;
+
+ }
+
+ input {
+     width: 100%;
+     padding: 5px;
+     box-sizing: border-box;
+     border-radius: 5px;
+ }
+
+ button {
+     width: 100%;
+     padding: 5px;
+     box-sizing: border-box;
+     background-color: rgb(194, 97, 97);
+     color: white;
+     border-radius: 5px;
+     cursor: pointer;
+ }
+

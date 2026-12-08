@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - Cart</title>
+    <link rel="stylesheet" href="navbar.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: rgb(232, 196, 196);
+            color: black;
+        }
+
+        nav {
+            background: rgb(194, 97, 97);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: black;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .cart-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .cart-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background: rgb(232, 196, 196);
+        }
+
+        .cart-item h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .cart-item p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .remove {
+            margin-left: auto;
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 5px;
+            background: #dc2626;
+            color: white;
+            cursor: pointer;
+        }
+
+        .summary {
+            margin-top: 24px;
+            padding: 18px;
+            background: white;
+            border-top: 3px solid rgb(194, 97, 97);
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div id="navbar"></div>
+
+    <main>
+        <h1>Your Cart</h1>
+        <div id="cartList" class="cart-list"></div>
+        <div id="summary" class="summary"></div>
+    </main>
+
+    <script src="navbar.js"></script>
+    <script>
+        function getCart() {
+            const savedCart = localStorage.getItem("cart");
+            return savedCart ? JSON.parse(savedCart) : [];
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const cartList = document.getElementById("cartList");
+            const summary = document.getElementById("summary");
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<div class="empty">Cart abhi empty hai. <a href="products.html">Products dekhein</a></div>';
+                summary.textContent = "Total: ₹0";
+                return;
+            }
+
+            let total = 0;
+            cartList.innerHTML = cart.map(function (item) {
+                const itemPrice = Math.round(item.price * 85);
+                total += itemPrice * item.quantity;
+
+                return `
+                    <div class="cart-item">
+                        <img src="${item.thumbnail}" alt="${item.title}">
+                        <div>
+                            <h2>${item.title}</h2>
+                            <p>Price: ₹${itemPrice}</p>
+                            <p>Quantity: ${item.quantity}</p>
+                        </div>
+                        <button class="remove" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `;
+            }).join("");
+
+            summary.textContent = "Total: ₹" + total;
+        }
+
+        function removeFromCart(id) {
+            const cart = getCart();
+            const newCart = cart.filter(function (item) {
+                return item.id !== id;
+            });
+
+            localStorage.setItem("cart", JSON.stringify(newCart));
+            renderCart();
+        }
+
+        renderCart();
+    </script>
+</body>
+
+</html>
